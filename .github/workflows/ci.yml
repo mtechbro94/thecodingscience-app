@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./ci.db
+      AUTH_SECRET: ci-only-secret-not-used-in-production
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prisma db push --skip-generate
+      - run: npm run build
+      - name: End-to-end smoke test
+        run: |
+          npx next dev -p 3000 > dev.log 2>&1 &
+          curl -s -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3000/
+          npm run smoke
+      - name: Server log on failure
+        if: failure()
+        run: cat dev.log || true

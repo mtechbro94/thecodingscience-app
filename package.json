@@ -1,39 +1,44 @@
 {
   "name": "the-coding-science",
-  "version": "1.0.0",
-  "description": "The Coding Science - An online learning platform for tech education (AI, Data Science, Web Development) targeting youth in Jammu and Kashmir",
-  "type": "module",
-  "main": "stitch/app.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Animated, tutorial-based coding & AI courses with certificates for students in grades 5-12.",
   "scripts": {
-    "dev": "http-server stitch -p 3000 -o",
-    "start": "http-server stitch -p 3000",
-    "build": "echo 'No build required - static files'",
-    "test": "echo 'Add tests using your preferred testing framework'",
-    "serve": "python -m http.server 8000 --directory stitch"
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate",
+    "smoke": "node scripts/smoke.mjs",
+    "lint": "eslint .",
+    "build:prod": "node scripts/use-postgres.mjs && prisma generate && prisma migrate deploy && next build"
   },
-  "keywords": [
-    "education",
-    "online-learning",
-    "technology",
-    "ai",
-    "data-science",
-    "web-development",
-    "youth",
-    "jammu-kashmir"
-  ],
-  "author": "The Coding Science Team",
-  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.1.0",
+    "next": "^15.5.4",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.0"
+  },
   "devDependencies": {
-    "http-server": "^14.1.1",
-    "tailwindcss": "^3.3.0",
-    "prettier": "^3.0.0"
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "prisma": "^6.19.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.6.0"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/thecodingscienceapp/thecodingscienceapp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/thecodingscienceapp/thecodingscienceapp/issues"
-  },
-  "homepage": "https://thecodingscience.com"
+  "engines": {
+    "node": ">=20"
+  }
 }

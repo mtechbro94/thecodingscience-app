@@ -1,0 +1,97 @@
+// Course content lives in src/content (version-controlled). The database stores
+// only people, progress, certificates and payments.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Switch to "postgresql" for production (Neon / Supabase / RDS).
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// The account holder. Students are minors, so a parent/guardian owns the
+// account and gives consent (India DPDP Act 2023 / COPPA).
+model Parent {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  consentAt    DateTime
+  createdAt    DateTime   @default(now())
+  learners     Learner[]
+  purchases    Purchase[]
+  resetTokens  PasswordResetToken[]
+}
+
+// One-time password reset links. Only a SHA-256 hash of the token is stored.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  parentId  String
+  parent    Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([parentId])
+}
+
+// A child profile under a parent account (up to 4 per account).
+model Learner {
+  id           String           @id @default(cuid())
+  parentId     String
+  parent       Parent           @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  name         String
+  grade        Int
+  avatar       String           @default("🦊")
+  createdAt    DateTime         @default(now())
+  progress     LessonProgress[]
+  certificates Certificate[]
+
+  @@index([parentId])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  learnerId   String
+  learner     Learner  @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  lessonSlug  String
+  score       Int      @default(0)
+  maxScore    Int      @default(0)
+  completedAt DateTime @default(now())
+
+  @@unique([learnerId, courseSlug, lessonSlug])
+}
+
+model Certificate {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  learnerId   String
+  learner     Learner  @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  learnerName String
+  courseTitle String
+  issuedAt    DateTime @default(now())
+
+  @@unique([learnerId, courseSlug])
+}
+
+// plan: "monthly" | "yearly"   status: "PENDING" | "PAID" | "FAILED"
+model Purchase {
+  id                String    @id @default(cuid())
+  parentId          String
+  parent            Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  plan              String
+  amount            Int // in paise
+  currency          String    @default("INR")
+  status            String    @default("PENDING")
+  razorpayOrderId   String?   @unique
+  razorpayPaymentId String?
+  validUntil        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([parentId, status])
+}

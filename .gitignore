@@ -1,42 +1,20 @@
-# Node modules
 node_modules/
-npm-debug.log
-yarn-error.log
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Build
-dist/
-build/
-
-# Environment
+# env & local data
 .env
 .env.local
 .env.*.local
+prisma/*.db
+prisma/*.db-journal
 
-# Logs
-logs/
+# logs / OS / IDE
 *.log
-
-# Dependencies
-/package-lock.json
-/yarn.lock
-
-# OS
-Thumbs.db
 .DS_Store
-
-# Testing
-coverage/
-.nyc_output/
-
-# Temporary files
-*.tmp
-*.bak
-.cache/
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
