@@ -31,13 +31,13 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <nav className="mb-2 text-sm font-bold text-slate-500">
-        <Link href={courseHref} className="hover:text-slate-800">← {course.emoji} {course.title}</Link>
+      <nav className="mb-2 text-sm font-bold text-ink-500">
+        <Link href={courseHref} className="hover:text-ink-800">← {course.emoji} {course.title}</Link>
       </nav>
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">{lesson.title}</h1>
-        <span className="text-sm font-bold text-slate-400">
-          Module {moduleIndex + 1} · {lesson.minutes} min {free && <span className="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">FREE</span>}
+        <h1 className="text-2xl font-black text-ink-900 sm:text-3xl">{lesson.title}</h1>
+        <span className="text-sm font-bold text-ink-400">
+          Module {moduleIndex + 1} · {lesson.minutes} min {free && <span className="ml-1 rounded-full bg-mint-soft px-2 py-0.5 text-xs text-mint-700">FREE</span>}
         </span>
       </div>
 
@@ -72,8 +72,8 @@ function Gate({ emoji, title, text, children }: { emoji: string; title: string; 
   return (
     <div className="card p-10 text-center">
       <div className="text-6xl">{emoji}</div>
-      <h2 className="mt-4 text-2xl font-black text-slate-900">{title}</h2>
-      <p className="mx-auto mt-2 max-w-md text-slate-600">{text}</p>
+      <h2 className="mt-4 text-2xl font-black text-ink-900">{title}</h2>
+      <p className="mx-auto mt-2 max-w-md text-ink-600">{text}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">{children}</div>
     </div>
   );

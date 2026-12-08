@@ -22,13 +22,13 @@ export function QuizStep({ step, onDone }: Props) {
 
   return (
     <div>
-      <h2 className="text-xl font-black text-slate-900">❓ <RichText text={step.question} /></h2>
+      <h2 className="text-xl font-black text-ink-900">❓ <RichText text={step.question} /></h2>
       {step.code && <div className="mt-4"><CodeBlock code={step.code} /></div>}
       <div className="mt-4 grid gap-2">
         {step.options.map((opt, i) => {
           const state =
-            checked && i === picked ? (correct ? "border-emerald-500 bg-emerald-50" : "border-rose-400 bg-rose-50") :
-            i === picked ? "border-brand-500 bg-brand-50" : "border-slate-200 bg-white hover:bg-slate-50";
+            checked && i === picked ? (correct ? "border-mint-300 bg-mint-soft" : "border-rose-400 bg-rose-50") :
+            i === picked ? "border-brand-500 bg-brand-soft" : "border-ink-200 bg-white hover:bg-ink-50";
           return (
             <button
               key={i}
@@ -42,7 +42,7 @@ export function QuizStep({ step, onDone }: Props) {
         })}
       </div>
       {checked ? (
-        <div className={`anim-caption mt-4 rounded-xl p-4 font-semibold ${correct ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
+        <div className={`anim-caption mt-4 rounded-xl p-4 font-semibold ${correct ? "bg-mint-soft text-mint-700" : "bg-rose-50 text-rose-900"}`}>
           {correct ? "🎉 Correct! " : "Not quite. Try another answer! "}
           {correct && <RichText text={step.explain} />}
         </div>

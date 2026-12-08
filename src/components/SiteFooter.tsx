@@ -1,28 +1,64 @@
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+import { LogoMark, Squiggle } from "@/components/brand";
+
+const COLUMNS = [
+  {
+    title: "Learn",
+    links: [
+      { href: "/courses", label: "All courses" },
+      { href: "/pricing", label: "Pricing & schools" },
+      { href: "/verify", label: "Verify a certificate" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/contact", label: "Contact" },
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of use" },
+    ],
+  },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-slate-500 sm:grid-cols-4">
-        <div>
-          <p className="font-black text-slate-800">The Coding Science</p>
-          <p className="mt-2">Coding, problem solving and AI for students in grades 5–12. Learn by watching, trying and building.</p>
+    <footer className="mt-20 bg-ink-900 text-ink-100">
+      <Squiggle className="h-4 w-full -translate-y-2" color="#ffc83d" />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-2">
+          <div className="flex items-center gap-3">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-white/20 bg-white p-1.5">
+              <LogoMark className="h-full" />
+            </span>
+            <p className="font-display text-xl font-extrabold text-white">The Coding Science</p>
+          </div>
+          <p className="mt-4 max-w-sm text-sm text-ink-200">
+            Coding, problem solving and AI for students in grades 5–12. Learn by watching, trying and building.
+          </p>
+          <p className="mt-4 flex max-w-sm items-start gap-2 text-sm text-ink-200">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-mint-source" />
+            Accounts are owned by a parent or guardian. No ads, ever, and we never sell learners&apos; data.
+          </p>
         </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/courses" className="hover:text-slate-800">All courses</Link>
-          <Link href="/pricing" className="hover:text-slate-800">Pricing &amp; schools</Link>
-          <Link href="/verify" className="hover:text-slate-800">Verify a certificate</Link>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/about" className="hover:text-slate-800">About us</Link>
-          <Link href="/contact" className="hover:text-slate-800">Contact</Link>
-          <Link href="/privacy" className="hover:text-slate-800">Privacy policy</Link>
-          <Link href="/terms" className="hover:text-slate-800">Terms of use</Link>
-        </div>
-        <div>
-          <p>Accounts are owned by a parent or guardian. We never show ads to learners or sell their data.</p>
-          <p className="mt-2">© {new Date().getFullYear()} The Coding Science</p>
-        </div>
+        {COLUMNS.map((c) => (
+          <div key={c.title}>
+            <p className="eyebrow text-sun-source">{c.title}</p>
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-ink-100 transition hover:text-white hover:underline hover:decoration-sun-source hover:decoration-2 hover:underline-offset-4">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-ink-300">© {new Date().getFullYear()} The Coding Science · Made in India</p>
       </div>
     </footer>
   );

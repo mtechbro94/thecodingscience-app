@@ -12,7 +12,7 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
       {token ? (
         <ResetPasswordForm token={token} />
       ) : (
-        <p className="text-slate-600">
+        <p className="text-ink-600">
           This link is missing its token. <Link href="/forgot-password" className="font-bold text-brand-700 underline">Request a new reset link</Link>.
         </p>
       )}

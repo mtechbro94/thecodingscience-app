@@ -14,9 +14,9 @@ export function ExplainStep({ step, onDone }: Props) {
     <div>
       <div className="flex items-center gap-3">
         {step.emoji && <span className="anim-pop text-5xl">{step.emoji}</span>}
-        <h2 className="text-xl font-black text-slate-900">{step.title}</h2>
+        <h2 className="text-xl font-black text-ink-900">{step.title}</h2>
       </div>
-      <div className="mt-4 space-y-3 text-lg text-slate-700">
+      <div className="mt-4 space-y-3 text-lg text-ink-700">
         {step.body.map((p, i) => (
           <p key={i} className="anim-caption" style={{ animationDelay: `${i * 0.15}s` }}>
             <RichText text={p} />
@@ -29,7 +29,7 @@ export function ExplainStep({ step, onDone }: Props) {
         </div>
       )}
       {step.tip && (
-        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 font-semibold text-amber-900">
+        <div className="mt-4 rounded-xl border border-sun-300 bg-sun-soft p-4 font-semibold text-ink-900">
           💡 <RichText text={step.tip} />
         </div>
       )}

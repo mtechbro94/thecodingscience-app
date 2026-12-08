@@ -6,8 +6,9 @@ export type Band = {
   grades: [number, number];
   emoji: string;
   pitch: string;
-  /** Tailwind classes for the band's accent. */
+  /** Solid band colour (badges, icon tiles). */
   accent: string;
+  /** Soft surface tint with ink outline. */
   soft: string;
 };
 
@@ -18,8 +19,8 @@ export const BANDS: Band[] = [
     grades: [5, 6],
     emoji: "🧭",
     pitch: "Animated stories, puzzles and first lines of code. Thinking like a coder before typing like one.",
-    accent: "bg-amber-500 text-white",
-    soft: "bg-amber-50 text-amber-900 border-amber-200",
+    accent: "bg-sun-source text-ink-900",
+    soft: "bg-sun-soft text-ink-900 border-ink-900",
   },
   {
     id: "builders",
@@ -27,8 +28,8 @@ export const BANDS: Band[] = [
     grades: [7, 8],
     emoji: "🧱",
     pitch: "Real Python, problem-solving patterns and first websites, all built project by project.",
-    accent: "bg-emerald-600 text-white",
-    soft: "bg-emerald-50 text-emerald-900 border-emerald-200",
+    accent: "bg-mint-source text-ink-900",
+    soft: "bg-mint-soft text-ink-900 border-ink-900",
   },
   {
     id: "creators",
@@ -36,8 +37,8 @@ export const BANDS: Band[] = [
     grades: [9, 10],
     emoji: "🎨",
     pitch: "Data science, machine learning and algorithms, using real datasets to make real predictions.",
-    accent: "bg-sky-600 text-white",
-    soft: "bg-sky-50 text-sky-900 border-sky-200",
+    accent: "bg-coral-source text-ink-900",
+    soft: "bg-coral-soft text-ink-900 border-ink-900",
   },
   {
     id: "innovators",
@@ -45,8 +46,8 @@ export const BANDS: Band[] = [
     grades: [11, 12],
     emoji: "🚀",
     pitch: "Deep learning, generative AI and AI agents, plus a portfolio capstone for college and careers.",
-    accent: "bg-violet-600 text-white",
-    soft: "bg-violet-50 text-violet-900 border-violet-200",
+    accent: "bg-grape-500 text-white",
+    soft: "bg-grape-soft text-ink-900 border-ink-900",
   },
 ];
 

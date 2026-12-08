@@ -1,36 +1,167 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ---- Brand tokens ---------------------------------------------------------
+   Generated with the UI Color Palette tool (OKLCH, Tailwind stops) from the
+   source colours below. "soft" tints are hand-picked surface colours.
+   brand = cobalt · sun = Explorers · mint = Builders · coral = Creators ·
+   grape = Innovators · ink = text & neutrals                                 */
 @theme {
-  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-900: #312e81;
+  --font-sans: var(--font-body), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Menlo, monospace;
+
+  --color-paper: #fffaf2;
+
+  --color-brand-source: #2457f5;
+  --color-brand-soft: #e4ebff;
+  --color-brand-950: #070053;
+  --color-brand-900: #06007a;
+  --color-brand-800: #04049e;
+  --color-brand-700: #0929c0;
+  --color-brand-600: #1946df;
+  --color-brand-500: #2d61fc;
+  --color-brand-400: #437dff;
+  --color-brand-300: #5d99ff;
+  --color-brand-200: #78b5ff;
+  --color-brand-100: #96d1ff;
+  --color-brand-50: #b6eeff;
+
+  --color-sun-source: #ffc83d;
+  --color-sun-soft: #fff3cc;
+  --color-sun-950: #210300;
+  --color-sun-900: #391300;
+  --color-sun-800: #522700;
+  --color-sun-700: #6b3c00;
+  --color-sun-600: #845300;
+  --color-sun-500: #9d6a00;
+  --color-sun-400: #b58300;
+  --color-sun-300: #ce9c00;
+  --color-sun-200: #e6b642;
+  --color-sun-100: #fed16b;
+  --color-sun-50: #ffec92;
+
+  --color-mint-source: #16c79a;
+  --color-mint-soft: #d8f7ec;
+  --color-mint-950: #001805;
+  --color-mint-900: #002e14;
+  --color-mint-800: #004526;
+  --color-mint-700: #005d3a;
+  --color-mint-600: #00754f;
+  --color-mint-500: #008e65;
+  --color-mint-400: #00a67d;
+  --color-mint-300: #28bf95;
+  --color-mint-200: #58d8af;
+  --color-mint-100: #7ff1ca;
+  --color-mint-50: #a5ffe5;
+
+  --color-coral-source: #ff6b4a;
+  --color-coral-soft: #ffe4db;
+  --color-coral-950: #320000;
+  --color-coral-900: #520000;
+  --color-coral-800: #710000;
+  --color-coral-700: #8f0000;
+  --color-coral-600: #ad1c00;
+  --color-coral-500: #c93b1a;
+  --color-coral-400: #e45838;
+  --color-coral-300: #fe7455;
+  --color-coral-200: #ff9273;
+  --color-coral-100: #ffb092;
+  --color-coral-50: #ffceb2;
+
+  --color-grape-source: #9954f2;
+  --color-grape-soft: #f0e5ff;
+  --color-grape-950: #1c0044;
+  --color-grape-900: #310066;
+  --color-grape-800: #470087;
+  --color-grape-700: #5d00a7;
+  --color-grape-600: #7429c4;
+  --color-grape-500: #8b46e0;
+  --color-grape-400: #a262fa;
+  --color-grape-300: #ba7eff;
+  --color-grape-200: #d29bff;
+  --color-grape-100: #eab9ff;
+  --color-grape-50: #ffd7ff;
+
+  --color-ink-source: #1b1f3b;
+  --color-ink-950: #090b1d;
+  --color-ink-900: #1a1d33;
+  --color-ink-800: #2c314b;
+  --color-ink-700: #404663;
+  --color-ink-600: #555b7b;
+  --color-ink-500: #6c7293;
+  --color-ink-400: #838aac;
+  --color-ink-300: #9ba3c4;
+  --color-ink-200: #b5bcdd;
+  --color-ink-100: #cfd6f5;
+  --color-ink-50: #eef1fb;
+
+  /* Chunky "pressable" offset shadows */
+  --shadow-chunk: 0 4px 0 0 var(--color-ink-900);
+  --shadow-chunk-sm: 0 2px 0 0 var(--color-ink-900);
+  --shadow-chunk-lg: 6px 6px 0 0 var(--color-ink-900);
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 antialiased;
+  @apply bg-paper text-ink-900 antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-sun-source);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
 }
 
 @layer components {
+  /* Buttons: thick ink outline + offset shadow that "presses" on click */
   .btn-primary,
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  .btn-ghost,
+  .btn-sun {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-ink-900 px-5 py-2.5 font-extrabold shadow-chunk transition-[transform,box-shadow,background-color] duration-100 hover:-translate-y-0.5 active:translate-y-1 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+    @apply bg-brand-600 text-white hover:bg-brand-500;
   }
   .btn-ghost {
-    @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-100;
+    @apply bg-white text-ink-900 hover:bg-ink-50;
   }
+  .btn-sun {
+    @apply bg-sun-source text-ink-900 hover:bg-sun-100;
+  }
+
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    @apply rounded-3xl border-2 border-ink-900 bg-white shadow-chunk;
+  }
+  .card-soft {
+    @apply rounded-3xl border-2 border-ink-900/10 bg-white;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+    @apply w-full rounded-2xl border-2 border-ink-200 bg-white px-3.5 py-2.5 font-semibold text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink-900 px-3 py-1 text-xs font-extrabold;
+  }
+  .eyebrow {
+    @apply text-xs font-black uppercase tracking-[0.18em];
+  }
+
+  /* Hand-drawn highlight behind a word */
+  .highlight {
+    @apply relative inline-block whitespace-nowrap;
+  }
+  .highlight::before {
+    content: "";
+    @apply absolute -inset-x-1.5 bottom-1 top-[45%] -z-10 -rotate-1 rounded-md bg-sun-source;
   }
 }
 
@@ -61,4 +192,31 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   [class*="anim-"], .confetti-piece { animation: none !important; }
+}
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+@keyframes sticker-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)) } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)) } }
+.anim-sticker { animation: sticker-float 5s ease-in-out infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sticker, .animate-marquee, .animate-marquee-vertical { animation: none !important; }
 }

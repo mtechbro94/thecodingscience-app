@@ -5,7 +5,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("`") && p.endsWith("`") ? (
-          <code key={i} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-700">
+          <code key={i} className="rounded bg-ink-100 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-700">
             {p.slice(1, -1)}
           </code>
         ) : (
@@ -18,7 +18,7 @@ export function RichText({ text }: { text: string }) {
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-emerald-200">
+    <pre className="overflow-x-auto rounded-xl bg-ink-900 p-4 font-mono text-sm leading-relaxed text-mint-200">
       <code>{code}</code>
     </pre>
   );

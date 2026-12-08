@@ -50,11 +50,11 @@ export function CodeStep({ step, onDone }: Props) {
 
   return (
     <div>
-      <h2 className="text-xl font-black text-slate-900">⌨️ {step.title}</h2>
-      <p className="mt-2 whitespace-pre-line text-lg text-slate-700">{step.instructions}</p>
+      <h2 className="text-xl font-black text-ink-900">⌨️ {step.title}</h2>
+      <p className="mt-2 whitespace-pre-line text-lg text-ink-700">{step.instructions}</p>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-700 px-3 py-2 text-xs font-bold text-slate-400">
+      <div className="mt-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900">
+        <div className="flex items-center justify-between border-b border-ink-700 px-3 py-2 text-xs font-bold text-ink-400">
           <span>main.py</span>
           <span>{status === "loading" ? "⏳ Loading Python…" : "🐍 Python ready · Ctrl+Enter to run"}</span>
         </div>
@@ -64,7 +64,7 @@ export function CodeStep({ step, onDone }: Props) {
           onKeyDown={onKeyDown}
           spellCheck={false}
           rows={Math.max(6, code.split("\n").length + 1)}
-          className="block w-full resize-y bg-transparent p-4 font-mono text-sm leading-relaxed text-emerald-200 outline-none"
+          className="block w-full resize-y bg-transparent p-4 font-mono text-sm leading-relaxed text-mint-200 outline-none"
           aria-label="Code editor"
         />
       </div>
@@ -81,16 +81,16 @@ export function CodeStep({ step, onDone }: Props) {
           <button className="btn-ghost" onClick={() => { setCode(step.solution!); setUsedSolution(true); }}>Show solution</button>
         )}
       </div>
-      {showHint && step.hint && <p className="mt-3 rounded-xl bg-amber-50 p-3 font-semibold text-amber-900">💡 {step.hint}</p>}
+      {showHint && step.hint && <p className="mt-3 rounded-xl bg-sun-soft p-3 font-semibold text-ink-900">💡 {step.hint}</p>}
 
       {(output || error) && (
-        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-black uppercase tracking-wide text-slate-400">Output</p>
-          <pre className="mt-1 whitespace-pre-wrap font-mono text-sm text-slate-800">{output}</pre>
+        <div className="mt-4 rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-xs font-black uppercase tracking-wide text-ink-400">Output</p>
+          <pre className="mt-1 whitespace-pre-wrap font-mono text-sm text-ink-800">{output}</pre>
           {error && <pre className="mt-2 whitespace-pre-wrap font-mono text-sm text-rose-600">⚠️ {error}</pre>}
         </div>
       )}
-      {status === "passed" && <p className="anim-caption mt-3 rounded-xl bg-emerald-50 p-4 font-bold text-emerald-900">🎉 It works! Great coding.</p>}
+      {status === "passed" && <p className="anim-caption mt-3 rounded-xl bg-mint-soft p-4 font-bold text-mint-700">🎉 It works! Great coding.</p>}
       {status === "failed" && !error && step.expectOutput !== undefined && (
         <div className="mt-3 rounded-xl bg-rose-50 p-4 font-semibold text-rose-900">
           Your program ran, but the output isn&apos;t quite right yet. Expected:

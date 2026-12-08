@@ -1,5 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 // Unambiguous alphabet (no 0/O, 1/I) for codes people may type in.
@@ -53,7 +55,16 @@ export async function renderCertificatePdf(c: {
     return size;
   };
 
-  center("THE CODING SCIENCE", height - 100, 16, sansBold, indigo);
+  // Logo mark above the title (bundled with this route via outputFileTracingIncludes).
+  try {
+    const logo = await pdf.embedPng(await readFile(path.join(process.cwd(), "public", "brand", "logo-mark.png")));
+    const h = 44;
+    const w = (logo.width / logo.height) * h;
+    page.drawImage(logo, { x: (width - w) / 2, y: height - 92 + 4, width: w, height: h });
+  } catch {
+    // Logo missing: the certificate still renders without it.
+  }
+  center("THE CODING SCIENCE", height - 108, 15, sansBold, indigo);
   center("Certificate of Completion", height - 160, 40, serif);
   center("This certifies that", height - 215, 14, sans, muted);
   center(c.learnerName, height - 270, fit(c.learnerName, 44), serif, indigo);

@@ -39,8 +39,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-bold text-slate-500">Hi {parent.name.split(" ")[0]} 👋</p>
-          <h1 className="text-3xl font-black text-slate-900">
+          <p className="text-sm font-bold text-ink-500">Hi {parent.name.split(" ")[0]} 👋</p>
+          <h1 className="text-3xl font-black text-ink-900">
             {learner ? <>{learner.avatar} {learner.name}&apos;s learning</> : "Your family dashboard"}
           </h1>
         </div>
@@ -52,15 +52,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {!learner && (
             <div className="card p-8 text-center">
               <p className="text-4xl">🧒</p>
-              <p className="mt-2 font-bold text-slate-700">Add a learner profile to start tracking progress.</p>
+              <p className="mt-2 font-bold text-ink-700">Add a learner profile to start tracking progress.</p>
             </div>
           )}
 
           {learner && (
             <section>
-              <h2 className="text-xl font-black text-slate-900">Continue learning</h2>
+              <h2 className="text-xl font-black text-ink-900">Continue learning</h2>
               {inProgress.length === 0 ? (
-                <p className="card mt-4 p-6 text-slate-600">No lessons finished yet. Start with a recommended course below!</p>
+                <p className="card mt-4 p-6 text-ink-600">No lessons finished yet. Start with a recommended course below!</p>
               ) : (
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {inProgress.map(({ c, p }) => (
@@ -68,12 +68,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                       <div className="flex items-center gap-3">
                         <span className="text-3xl">{c.emoji}</span>
                         <div className="flex-1">
-                          <p className="font-black text-slate-900">{c.title}</p>
-                          <p className="text-xs font-bold text-slate-500">{p.completed}/{p.total} lessons</p>
+                          <p className="font-black text-ink-900">{c.title}</p>
+                          <p className="text-xs font-bold text-ink-500">{p.completed}/{p.total} lessons</p>
                         </div>
                       </div>
-                      <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(p.ratio * 100)}%` }} />
+                      <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink-100">
+                        <div className="h-full rounded-full bg-mint-300" style={{ width: `${Math.round(p.ratio * 100)}%` }} />
                       </div>
                       <Link
                         href={p.nextLessonSlug ? `/courses/${c.slug}/${p.nextLessonSlug}` : `/courses/${c.slug}`}
@@ -90,17 +90,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
           {learner && (
             <section>
-              <h2 className="text-xl font-black text-slate-900">🎓 Certificates</h2>
+              <h2 className="text-xl font-black text-ink-900">🎓 Certificates</h2>
               {certificates.length === 0 ? (
-                <p className="card mt-4 p-6 text-slate-600">Finish every lesson in a course to earn a verifiable certificate.</p>
+                <p className="card mt-4 p-6 text-ink-600">Finish every lesson in a course to earn a verifiable certificate.</p>
               ) : (
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {certificates.map((c) => (
                     <li key={c.id} className="card flex items-center gap-4 p-4">
                       <span className="text-3xl">{getCourse(c.courseSlug)?.emoji ?? "🎓"}</span>
                       <div className="flex-1">
-                        <p className="font-black text-slate-900">{c.courseTitle}</p>
-                        <p className="font-mono text-xs text-slate-500">{c.code} · {fmtDate(c.issuedAt)}</p>
+                        <p className="font-black text-ink-900">{c.courseTitle}</p>
+                        <p className="font-mono text-xs text-ink-500">{c.code} · {fmtDate(c.issuedAt)}</p>
                       </div>
                       <Link href={`/certificates/${c.code}`} className="btn-ghost !px-3 !py-1.5 text-sm">View</Link>
                     </li>
@@ -112,7 +112,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
           {band && recommended.length > 0 && (
             <section>
-              <h2 className="text-xl font-black text-slate-900">Recommended for Grade {learner!.grade} · {band.emoji} {band.name}</h2>
+              <h2 className="text-xl font-black text-ink-900">Recommended for Grade {learner!.grade} · {band.emoji} {band.name}</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {recommended.map((c) => <CourseCard key={c.slug} course={c} />)}
               </div>
@@ -122,8 +122,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
         <aside className="space-y-6">
           <div className="card p-5">
-            <h2 className="font-black text-slate-900">Learners</h2>
-            <p className="text-xs text-slate-500">Tap a profile to switch. Up to {MAX_LEARNERS} per family.</p>
+            <h2 className="font-black text-ink-900">Learners</h2>
+            <p className="text-xs text-ink-500">Tap a profile to switch. Up to {MAX_LEARNERS} per family.</p>
             <div className="mt-4">
               <LearnerSwitcher
                 learners={parent.learners.map((l) => ({ id: l.id, name: l.name, avatar: l.avatar, grade: l.grade }))}
@@ -134,18 +134,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
 
           <div className="card p-5">
-            <h2 className="font-black text-slate-900">Billing</h2>
+            <h2 className="font-black text-ink-900">Billing</h2>
             {purchases.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-600">You&apos;re on the free plan.</p>
+              <p className="mt-2 text-sm text-ink-600">You&apos;re on the free plan.</p>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-100 text-sm">
+              <ul className="mt-3 divide-y divide-ink-100 text-sm">
                 {purchases.map((p) => (
                   <li key={p.id} className="flex justify-between py-2">
                     <span>
-                      <span className="block font-bold text-slate-700">{PLANS[p.plan as PlanId]?.name ?? p.plan}</span>
-                      <span className="text-xs text-slate-500">{fmtDate(p.createdAt)}{p.validUntil ? ` → ${fmtDate(p.validUntil)}` : ""}</span>
+                      <span className="block font-bold text-ink-700">{PLANS[p.plan as PlanId]?.name ?? p.plan}</span>
+                      <span className="text-xs text-ink-500">{fmtDate(p.createdAt)}{p.validUntil ? ` → ${fmtDate(p.validUntil)}` : ""}</span>
                     </span>
-                    <span className="font-bold text-slate-700">{formatINR(p.amount)}</span>
+                    <span className="font-bold text-ink-700">{formatINR(p.amount)}</span>
                   </li>
                 ))}
               </ul>
@@ -153,8 +153,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <Link href="/pricing" className="btn-ghost mt-4 w-full !py-2 text-sm">{pass ? "Add more time" : "Upgrade"}</Link>
           </div>
 
-          <div className="card p-5 text-sm text-slate-600">
-            <p className="font-black text-slate-900">Account</p>
+          <div className="card p-5 text-sm text-ink-600">
+            <p className="font-black text-ink-900">Account</p>
             <p className="mt-1">{parent.email}</p>
             <Link href="/forgot-password" className="mt-2 inline-block font-bold text-brand-700 hover:underline">Change password</Link>
           </div>
@@ -167,18 +167,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 function PassBadge({ validUntil }: { validUntil: Date | null }) {
   if (!validUntil) {
     return (
-      <Link href="/pricing" className="rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-900 hover:bg-amber-100">
+      <Link href="/pricing" className="rounded-full border border-sun-300 bg-sun-soft px-4 py-2 text-sm font-bold text-ink-900 hover:bg-sun-soft">
         Free plan · Unlock all courses →
       </Link>
     );
   }
   return (
-    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-800">
+    <span className="rounded-full border border-mint-200 bg-mint-soft px-4 py-2 text-sm font-bold text-mint-700">
       ✨ Pass active until {fmtDate(validUntil)}
     </span>
   );
 }
 
 function Banner({ children, tone }: { children: React.ReactNode; tone: "emerald" }) {
-  return <p className={`mb-6 rounded-xl p-4 font-semibold ${tone === "emerald" ? "bg-emerald-50 text-emerald-800" : ""}`}>{children}</p>;
+  return <p className={`mb-6 rounded-xl p-4 font-semibold ${tone === "emerald" ? "bg-mint-soft text-mint-700" : ""}`}>{children}</p>;
 }

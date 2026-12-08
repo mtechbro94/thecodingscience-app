@@ -44,9 +44,9 @@ function ErrorText({ error }: { error: string | null }) {
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-bold text-slate-700">{label}</span>
+      <span className="mb-1 block text-sm font-bold text-ink-700">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
     </label>
   );
 }
@@ -79,19 +79,19 @@ export function SignupForm({ next }: { next?: string }) {
       }}
     >
       <fieldset className="space-y-4">
-        <legend className="text-xs font-black uppercase tracking-wide text-slate-400">Parent or guardian</legend>
+        <legend className="text-xs font-black uppercase tracking-wide text-ink-400">Parent or guardian</legend>
         <Field label="Your name"><input name="parentName" required minLength={2} maxLength={80} className="input" autoComplete="name" /></Field>
         <Field label="Email"><input name="email" type="email" required className="input" autoComplete="email" /></Field>
         <Field label="Password" hint="At least 8 characters."><input name="password" type="password" required minLength={8} className="input" autoComplete="new-password" /></Field>
       </fieldset>
-      <fieldset className="space-y-4 border-t border-slate-100 pt-4">
-        <legend className="text-xs font-black uppercase tracking-wide text-slate-400">First learner</legend>
+      <fieldset className="space-y-4 border-t border-ink-100 pt-4">
+        <legend className="text-xs font-black uppercase tracking-wide text-ink-400">First learner</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Child's first name"><input name="learnerName" required maxLength={60} className="input" /></Field>
           <Field label="Grade"><GradeSelect /></Field>
         </div>
       </fieldset>
-      <label className="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+      <label className="flex items-start gap-3 rounded-xl bg-ink-50 p-3 text-sm text-ink-600">
         <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-brand-600" />
         <span>
           I am the parent or legal guardian of this learner and I consent to The Coding Science storing their name, grade and
@@ -134,7 +134,7 @@ export function ForgotPasswordForm() {
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
-      <p className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">
+      <p className="rounded-xl bg-mint-soft p-4 font-semibold text-mint-700">
         If an account exists for that email, a reset link is on its way. Check your inbox (and spam folder).
       </p>
     );
@@ -240,13 +240,13 @@ export function LearnerSwitcher({
                 })
               }
               className={`flex items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left transition ${
-                active ? "border-brand-500 bg-brand-50" : "border-slate-200 bg-white hover:border-brand-300"
+                active ? "border-brand-500 bg-brand-soft" : "border-ink-200 bg-white hover:border-brand-300"
               }`}
             >
               <span className="text-2xl">{l.avatar}</span>
               <span>
-                <span className="block text-sm font-black text-slate-800">{l.name}</span>
-                <span className="block text-xs font-semibold text-slate-500">Grade {l.grade}</span>
+                <span className="block text-sm font-black text-ink-800">{l.name}</span>
+                <span className="block text-xs font-semibold text-ink-500">Grade {l.grade}</span>
               </span>
             </button>
           );

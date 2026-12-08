@@ -36,8 +36,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-4xl font-black text-slate-900">All courses</h1>
-      <p className="mt-2 text-slate-600">Pick a grade band or a topic. The first module of every course is free.</p>
+      <h1 className="text-4xl font-black text-ink-900">All courses</h1>
+      <p className="mt-2 text-ink-600">Pick a grade band or a topic. The first module of every course is free.</p>
 
       <nav aria-label="Filter by grade" className="mt-8 flex flex-wrap gap-2">
         <Chip href={href(undefined, activeTrack)} active={!activeBand}>All grades</Chip>
@@ -57,7 +57,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
       {filtered.length === 0 && (
         <div className="card mt-10 p-10 text-center">
           <p className="text-4xl">🔍</p>
-          <p className="mt-2 font-bold text-slate-700">No courses match those filters yet.</p>
+          <p className="mt-2 font-bold text-ink-700">No courses match those filters yet.</p>
           <Link href="/courses" className="btn-ghost mt-4">Clear filters</Link>
         </div>
       )}
@@ -68,10 +68,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         return (
           <section key={b.id} className="mt-12">
             <div className="flex items-baseline gap-3">
-              <h2 className="text-2xl font-black text-slate-900">{b.emoji} {b.name}</h2>
-              <span className="text-sm font-bold text-slate-500">Grades {b.grades[0]}–{b.grades[1]}</span>
+              <h2 className="text-2xl font-black text-ink-900">{b.emoji} {b.name}</h2>
+              <span className="text-sm font-bold text-ink-500">Grades {b.grades[0]}–{b.grades[1]}</span>
             </div>
-            <p className="mt-1 max-w-3xl text-sm text-slate-600">{b.pitch}</p>
+            <p className="mt-1 max-w-3xl text-sm text-ink-600">{b.pitch}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((c) => {
                 const done = progress?.get(c.slug);
@@ -91,7 +91,7 @@ function Chip({ href, active, children, small }: { href: string; active: boolean
       href={href}
       aria-current={active ? "page" : undefined}
       className={`rounded-full border font-bold transition ${small ? "px-3 py-1 text-xs" : "px-4 py-2 text-sm"} ${
-        active ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-brand-300"
+        active ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 bg-white text-ink-600 hover:border-brand-300"
       }`}
     >
       {children}

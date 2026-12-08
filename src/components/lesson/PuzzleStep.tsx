@@ -50,7 +50,7 @@ export function PuzzleStep({ step, onDone }: Props) {
 
   return (
     <div>
-      <h2 className="text-xl font-black text-slate-900">🧩 {step.prompt}</h2>
+      <h2 className="text-xl font-black text-ink-900">🧩 {step.prompt}</h2>
       <ol className="mt-4 grid gap-2">
         {order.map((item, i) => {
           const right = locked || (status === "wrong" && item === step.items[i]);
@@ -58,10 +58,10 @@ export function PuzzleStep({ step, onDone }: Props) {
             <li
               key={item}
               className={`flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-lg font-semibold transition ${
-                locked ? "border-emerald-400 bg-emerald-50" : right ? "border-emerald-300 bg-white" : "border-slate-200 bg-white"
+                locked ? "border-mint-300 bg-mint-soft" : right ? "border-mint-200 bg-white" : "border-ink-200 bg-white"
               }`}
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-sm font-black text-slate-500">{i + 1}</span>
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-100 text-sm font-black text-ink-500">{i + 1}</span>
               <span className="flex-1">{item}</span>
               {!locked && (
                 <span className="flex gap-1">
@@ -77,7 +77,7 @@ export function PuzzleStep({ step, onDone }: Props) {
         <p className="anim-caption mt-3 font-semibold text-rose-700">Almost! Green-bordered steps are in the right spot. Keep going.</p>
       )}
       {locked ? (
-        <p className="anim-caption mt-4 rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-900">
+        <p className="anim-caption mt-4 rounded-xl bg-mint-soft p-4 font-semibold text-mint-700">
           {status === "solved" ? "🎉 Perfect order! " : "Here's the right order. "}
           {step.explain}
         </p>

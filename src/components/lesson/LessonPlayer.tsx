@@ -62,14 +62,14 @@ export function LessonPlayer({ courseSlug, lessonSlug, steps, nextHref, courseHr
       <div className="card relative overflow-hidden p-8 text-center">
         <Confetti />
         <div className="anim-pop text-7xl">🏆</div>
-        <h2 className="mt-4 text-3xl font-black text-slate-900">Lesson complete!</h2>
+        <h2 className="mt-4 text-3xl font-black text-ink-900">Lesson complete!</h2>
         {scored.length > 0 && (
-          <p className="mt-2 text-lg font-semibold text-slate-600">
+          <p className="mt-2 text-lg font-semibold text-ink-600">
             You scored {score} / {scored.length} {score === scored.length ? "⭐ Perfect!" : ""}
           </p>
         )}
         {!canSave && (
-          <p className="mx-auto mt-4 max-w-md rounded-xl bg-amber-50 p-3 font-semibold text-amber-900">
+          <p className="mx-auto mt-4 max-w-md rounded-xl bg-sun-soft p-3 font-semibold text-ink-900">
             <Link href="/signup" className="underline">Create a free account</Link> to save progress and earn certificates.
           </p>
         )}
@@ -85,10 +85,10 @@ export function LessonPlayer({ courseSlug, lessonSlug, steps, nextHref, courseHr
   return (
     <div>
       <div className="mb-4 flex items-center gap-3">
-        <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${((index + (results[index].done ? 1 : 0)) / steps.length) * 100}%` }} />
+        <div className="h-4 flex-1 overflow-hidden rounded-full border-2 border-ink-900 bg-white">
+          <div className="h-full bg-mint-source transition-all" style={{ width: `${((index + (results[index].done ? 1 : 0)) / steps.length) * 100}%` }} />
         </div>
-        <span className="text-sm font-bold text-slate-500">{index + 1}/{steps.length}</span>
+        <span className="text-sm font-bold text-ink-500">{index + 1}/{steps.length}</span>
       </div>
 
       <div className="card p-5 sm:p-7" key={index}>

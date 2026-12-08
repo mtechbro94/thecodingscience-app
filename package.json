@@ -18,12 +18,16 @@
   "dependencies": {
     "@prisma/client": "^6.19.0",
     "bcryptjs": "^3.0.2",
+    "clsx": "^2.1.1",
     "jose": "^6.1.0",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
     "next": "^15.5.4",
     "pdf-lib": "^1.17.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
     "zod": "^3.25.0"
   },
   "devDependencies": {

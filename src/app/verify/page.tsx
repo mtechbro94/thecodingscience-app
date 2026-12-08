@@ -11,8 +11,8 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
       <div className="text-6xl">🔎</div>
-      <h1 className="mt-4 text-3xl font-black text-slate-900">Verify a certificate</h1>
-      <p className="mt-2 text-slate-600">
+      <h1 className="mt-4 text-3xl font-black text-ink-900">Verify a certificate</h1>
+      <p className="mt-2 text-ink-600">
         Enter the certificate ID printed at the bottom of the certificate, for example <span className="font-mono font-bold">TCS-ABCD-EFGH</span>.
       </p>
       <div className="card mt-8 p-6 text-left">

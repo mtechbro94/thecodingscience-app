@@ -22,6 +22,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The certificate PDF route reads the logo from disk; ship it with the function.
+  outputFileTracingIncludes: { "/api/certificates/[code]/pdf": ["./public/brand/logo-mark.png"] },
   async headers() {
     return [
       {
