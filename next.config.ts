@@ -22,8 +22,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // The certificate PDF route reads the logo from disk; ship it with the function.
-  outputFileTracingIncludes: { "/api/certificates/[code]/pdf": ["./public/brand/logo-mark.png"] },
+  // The certificate PDF route reads the logo, fonts and signatures from disk; ship them with the function.
+  outputFileTracingIncludes: {
+    "/api/certificates/[code]/pdf": ["./public/brand/logo-mark.png", "./assets/certificate/**/*"],
+    "/certificates/[code]": ["./assets/certificate/signatures/*"],
+  },
   async rewrites() {
     return [{ source: "/.well-known/assetlinks.json", destination: "/api/assetlinks" }];
   },
