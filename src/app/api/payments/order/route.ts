@@ -6,11 +6,14 @@ import { fulfilPurchase } from "@/lib/access";
 import { createOrder, razorpayConfigured } from "@/lib/razorpay";
 import { PLANS } from "@/lib/plans";
 import { fail, parseBody } from "@/lib/http";
+import { isAndroidApp } from "@/lib/platform";
 
 const schema = z.object({ plan: z.enum(["monthly", "yearly"]) });
 
 /** Step 1 of checkout: create a pending purchase and a Razorpay order. */
 export async function POST(req: Request) {
+  // Google Play policy: no non-Play payments for digital goods inside the Android app.
+  if (await isAndroidApp()) return fail(403, "Passes can't be bought in the Android app.");
   const user = await getCurrentUser();
   if (!user) return fail(401, "Please log in first.");
   const body = await parseBody(req, schema);

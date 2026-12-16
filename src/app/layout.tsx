@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Nunito } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ServiceWorker } from "@/components/ServiceWorker";
+
+export const viewport: Viewport = { themeColor: "#1946df" };
 
 // Self-hosted at build time by next/font (no requests to Google at runtime).
 const heading = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-heading", display: "swap" });
@@ -15,6 +18,8 @@ export const metadata: Metadata = {
   description:
     "Animated, hands-on courses in coding, problem solving, Python, machine learning, deep learning and agentic AI for students in grades 5 to 12, with verifiable certificates.",
   openGraph: { siteName: "The Coding Science", type: "website", locale: "en_IN" },
+  applicationName: "The Coding Science",
+  appleWebApp: { capable: true, title: "Coding Science", statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <ServiceWorker />
       </body>
     </html>
   );

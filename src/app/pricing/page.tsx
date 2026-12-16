@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getActivePass } from "@/lib/access";
 import { MAX_LEARNERS, PLANS, formatINR } from "@/lib/plans";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { isAndroidApp } from "@/lib/platform";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -30,6 +31,26 @@ export default async function PricingPage() {
   const user = await getCurrentUser();
   const pass = user ? await getActivePass(user.parent.id) : null;
   const plans = [PLANS.monthly, PLANS.yearly];
+
+  // Inside the Android app nothing is sold (Google Play billing policy).
+  if (await isAndroidApp()) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+        <p className="text-5xl">🔑</p>
+        <h1 className="mt-4 text-3xl font-extrabold text-ink-900">Family pass</h1>
+        {pass?.validUntil ? (
+          <p className="mt-3 rounded-xl bg-mint-soft p-4 font-semibold text-mint-700">
+            ✅ Your pass is active until {pass.validUntil.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. Every lesson is unlocked.
+          </p>
+        ) : (
+          <p className="mt-3 text-lg text-ink-600">
+            The first module of every course is free. Families with a pass on their account get every lesson unlocked when they log in.
+          </p>
+        )}
+        <Link href={user ? "/courses" : "/login"} className="btn-primary mt-8">{user ? "Browse courses" : "Log in"}</Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">

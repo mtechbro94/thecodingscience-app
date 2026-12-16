@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The certificate PDF route reads the logo from disk; ship it with the function.
   outputFileTracingIncludes: { "/api/certificates/[code]/pdf": ["./public/brand/logo-mark.png"] },
+  async rewrites() {
+    return [{ source: "/.well-known/assetlinks.json", destination: "/api/assetlinks" }];
+  },
   async headers() {
     return [
       {
