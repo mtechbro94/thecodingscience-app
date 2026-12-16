@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Prose";
+import { SocialCards } from "@/components/SocialLinks";
 
 export const metadata: Metadata = { title: "Contact", description: "Contact The Coding Science for support or school partnerships." };
 
@@ -23,6 +24,9 @@ export default function ContactPage() {
           <a href={`mailto:${EMAIL}?subject=School%20partnership`} className="mt-3 inline-block">Email our school team</a>
         </div>
       </div>
+      <h2>Follow us</h2>
+      <p>Free tutorials, AI tips and news about new courses.</p>
+      <SocialCards />
       <p className="text-sm text-ink-500">For data or privacy requests (access, correction, deletion), write to us from the parent account email.</p>
     </Prose>
   );

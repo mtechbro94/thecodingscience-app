@@ -3,7 +3,8 @@ import { ArrowRight, Award, BadgeCheck, Clapperboard, Code2, Puzzle, ShieldCheck
 import { BANDS } from "@/content/bands";
 import { COURSES, coursesForBand, getCourse } from "@/content";
 import { CourseCard } from "@/components/CourseCard";
-import { LogoMark, Mascot, Sparkle, Squiggle } from "@/components/brand";
+import { Mascot, Sparkle, Squiggle } from "@/components/brand";
+import { CertificateMini } from "@/components/certificate-ui";
 import { Marquee } from "@/components/ui/marquee";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { PLANS, formatINR } from "@/lib/plans";
@@ -158,16 +159,7 @@ export default async function HomePage() {
       <section className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-2">
         <div className="card overflow-hidden">
           <div className="border-b-2 border-ink-900 bg-coral-soft p-6">
-            {/* Mini certificate */}
-            <div className="mx-auto max-w-xs rotate-[-2deg] rounded-xl border-2 border-ink-900 bg-paper p-4 text-center shadow-chunk">
-              <LogoMark className="mx-auto h-8" />
-              <p className="mt-1 text-[10px] font-black tracking-[0.25em] text-brand-700">THE CODING SCIENCE</p>
-              <p className="mt-1 font-display text-lg font-extrabold">Certificate of Completion</p>
-              <Squiggle className="mx-auto mt-1 h-2 w-24" />
-              <p className="mt-2 font-display text-xl font-extrabold text-brand-600">Aarav Sharma</p>
-              <p className="text-xs font-semibold text-ink-500">Think Like a Coder</p>
-              <p className="mt-2 font-mono text-[10px] text-ink-400">TCS-7KQ2-M9XA</p>
-            </div>
+            <CertificateMini className="mx-auto max-w-sm rotate-[-2deg]" />
           </div>
           <div className="p-7">
             <h2 className="text-2xl font-extrabold text-ink-900">Certificates schools can check</h2>

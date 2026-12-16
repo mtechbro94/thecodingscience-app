@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { LogoMark, Squiggle } from "@/components/brand";
 import { isAndroidApp } from "@/lib/platform";
+import { SocialIconRow } from "@/components/SocialLinks";
 
 const COLUMNS = [
   {
@@ -47,6 +48,8 @@ export async function SiteFooter() {
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-mint-source" />
             Accounts are owned by a parent or guardian. No ads, ever, and we never sell learners&apos; data.
           </p>
+          <p className="eyebrow mt-6 text-sun-source">Follow us</p>
+          <SocialIconRow className="mt-3" />
         </div>
         {columns.map((c) => (
           <div key={c.title}>

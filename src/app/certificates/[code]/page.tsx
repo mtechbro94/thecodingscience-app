@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
-import { Cormorant_Garamond, Great_Vibes } from "next/font/google";
 import { db } from "@/lib/db";
 import { getCourse } from "@/content";
 import { getBand } from "@/content/bands";
 import { VerifyForm } from "@/components/forms";
 import { LogoMark } from "@/components/brand";
+import { CertificateSeal, certScript, certSerif } from "@/components/certificate-ui";
 import { signatureDataUrls, siteUrl } from "@/lib/certificate";
 import { COMPANY, SIGNATORIES } from "@/lib/certificate-config";
 
-// Same typefaces as the PDF certificate (self-hosted by next/font).
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["600", "700"], style: ["normal", "italic"], display: "swap" });
-const script = Great_Vibes({ subsets: ["latin"], weight: "400", display: "swap" });
+const serif = certSerif;
+const script = certScript;
 
 type Params = { code: string };
 
@@ -167,37 +166,10 @@ function Signer({ name, title, image }: { name: string; title: string; image: st
   );
 }
 
-/** Rosette seal matching the PDF: scalloped edge, gold rings, arc text, ribbons. */
 function Seal({ year }: { year: number }) {
-  const n = 28;
-  const star = Array.from({ length: n * 2 }, (_, i) => {
-    const r = i % 2 === 0 ? 47 : 43;
-    const a = (Math.PI * i) / n;
-    return `${(60 + r * Math.cos(a)).toFixed(2)},${(55 - r * Math.sin(a)).toFixed(2)}`;
-  }).join(" ");
   return (
     <div className="flex justify-center sm:-mb-4">
-      <svg viewBox="0 0 120 125" className="h-28 w-auto" role="img" aria-label={`The Coding Science seal, ${year}`}>
-        <defs>
-          <path id="seal-top" d="M 30 55 A 30 30 0 0 1 90 55" />
-          <path id="seal-bottom" d="M 26.5 55 A 33.5 33.5 0 0 0 93.5 55" />
-        </defs>
-        <polygon points="35,70 57,70 66,122 55,114 44,122" fill="#b8893a" />
-        <polygon points="63,70 85,70 76,122 65,114 54,122" fill="#8c6420" />
-        <polygon points={star} fill="#2a52d6" />
-        <circle cx="60" cy="55" r="41" fill="#0d1b4f" />
-        <circle cx="60" cy="55" r="39" fill="none" stroke="#b8893a" strokeWidth="1" />
-        <circle cx="60" cy="55" r="26" fill="none" stroke="#b8893a" strokeWidth="0.8" />
-        <text fill="#fff" fontSize="6" fontWeight="700" fontFamily="Helvetica, Arial, sans-serif" letterSpacing="0.6">
-          <textPath href="#seal-top" startOffset="50%" textAnchor="middle">THE CODING SCIENCE</textPath>
-        </text>
-        <text fill="#fff" fontSize="5.2" fontWeight="700" fontFamily="Helvetica, Arial, sans-serif" letterSpacing="0.6">
-          <textPath href="#seal-bottom" startOffset="50%" textAnchor="middle">CERTIFIED · EXCELLENCE</textPath>
-        </text>
-        <text x="60" y="54" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700" fontFamily="Helvetica, Arial, sans-serif">&lt;/&gt;</text>
-        <line x1="48" y1="58" x2="72" y2="58" stroke="#b8893a" strokeWidth="0.6" />
-        <text x="60" y="68" textAnchor="middle" fill="#fff" fontSize="7.5" fontWeight="700" fontFamily="Helvetica, Arial, sans-serif">{year}</text>
-      </svg>
+      <CertificateSeal year={year} />
     </div>
   );
 }
