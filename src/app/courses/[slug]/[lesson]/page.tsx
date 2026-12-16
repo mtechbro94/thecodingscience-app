@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { findLesson, getCourse, isAuthored, isFreeModule } from "@/content";
 import { getCurrentUser } from "@/lib/auth";
 import { hasActivePass } from "@/lib/access";
+import { isAndroidApp } from "@/lib/platform";
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 
 type Params = { slug: string; lesson: string };
@@ -24,7 +25,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
 
   const { lesson, moduleIndex, next } = found;
   const courseHref = `/courses/${course.slug}`;
-  const user = await getCurrentUser();
+  const [user, inApp] = await Promise.all([getCurrentUser(), isAndroidApp()]);
   const free = isFreeModule(moduleIndex);
   const unlocked = free || (await hasActivePass(user?.parent.id));
   const nextHref = next && isAuthored(next) ? `${courseHref}/${next.slug}` : null;
@@ -49,9 +50,17 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
         <Gate
           emoji="🔒"
           title="Unlock the full course"
-          text="You've reached the end of the free module. A pass unlocks every lesson in every course for the whole family."
+          text={
+            inApp
+              ? "You've reached the end of the free module. Families with a pass on their account can log in to unlock every lesson."
+              : "You've reached the end of the free module. A pass unlocks every lesson in every course for the whole family."
+          }
         >
-          <Link href={user ? "/pricing" : `/signup?next=${encodeURIComponent("/pricing")}`} className="btn-primary">See passes</Link>
+          {inApp ? (
+            !user && <Link href={`/login?next=${encodeURIComponent(`${courseHref}/${lesson.slug}`)}`} className="btn-primary">Log in</Link>
+          ) : (
+            <Link href={user ? "/pricing" : `/signup?next=${encodeURIComponent("/pricing")}`} className="btn-primary">See passes</Link>
+          )}
           <Link href={courseHref} className="btn-ghost">Back to course</Link>
         </Gate>
       ) : (
@@ -61,7 +70,8 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           steps={lesson.steps!}
           nextHref={nextHref}
           courseHref={courseHref}
-          canSave={!!user?.learner}
+          canSave={!!user?.learner && !!user.parent.emailVerifiedAt}
+          needsConsent={!!user && !user.parent.emailVerifiedAt}
         />
       )}
     </div>

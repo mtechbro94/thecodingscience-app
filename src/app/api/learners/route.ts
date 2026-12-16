@@ -19,6 +19,9 @@ export async function POST(req: Request) {
   const body = await parseBody(req, createSchema);
   if (!body) return fail(400, "Enter a name and a grade from 5 to 12.");
 
+  const parent = await db.parent.findUnique({ where: { id: session.parentId }, select: { emailVerifiedAt: true } });
+  if (!parent?.emailVerifiedAt) return fail(403, "Please confirm parental consent from the email we sent first.");
+
   const count = await db.learner.count({ where: { parentId: session.parentId } });
   if (count >= MAX_LEARNERS) return fail(400, `You can add up to ${MAX_LEARNERS} learners.`);
 

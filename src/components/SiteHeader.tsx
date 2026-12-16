@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
+import { isAndroidApp } from "@/lib/platform";
 import { LogoMark, Wordmark } from "@/components/brand";
 
 const NAV = [
@@ -10,7 +11,8 @@ const NAV = [
 ];
 
 export async function SiteHeader() {
-  const user = await getCurrentUser();
+  const [user, inApp] = await Promise.all([getCurrentUser(), isAndroidApp()]);
+  const nav = inApp ? NAV.filter((n) => n.href !== "/pricing") : NAV;
   return (
     <header className="sticky top-0 z-30 border-b-2 border-ink-900 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
@@ -19,7 +21,7 @@ export async function SiteHeader() {
           <Wordmark priority className="hidden h-[22px] sm:block" />
         </Link>
         <nav className="ml-2 flex items-center gap-1 text-sm font-extrabold text-ink-700">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}

@@ -8,6 +8,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { PLANS, formatINR } from "@/lib/plans";
 import { cn } from "@/lib/utils";
+import { isAndroidApp } from "@/lib/platform";
 
 const FEATURED = ["think-like-a-coder", "python-quest", "agentic-ai-lab"];
 
@@ -22,7 +23,8 @@ const HOW = [
 
 const TILT = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const inApp = await isAndroidApp();
   const featured = FEATURED.map(getCourse).filter((c) => c !== undefined);
   const tracks = new Set(COURSES.map((c) => c.track)).size;
 
@@ -179,13 +181,22 @@ export default function HomePage() {
           <p className="eyebrow text-sun-source">Family pass</p>
           <h2 className="mt-2 text-4xl font-extrabold">One pass. Every course.</h2>
           <p className="mt-3 max-w-sm font-semibold text-white/85">Unlock every lesson for up to 4 learners in one family.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <PriceTag amount={formatINR(PLANS.monthly.amount)} unit="/ month" />
-            <PriceTag amount={formatINR(PLANS.yearly.amount)} unit="/ year" badge={PLANS.yearly.badge} />
-          </div>
-          <div className="mt-auto pt-8">
-            <Link href="/pricing" className="btn-sun">See pricing <ArrowRight className="h-4 w-4" /></Link>
-          </div>
+          {inApp ? (
+            <div className="mt-auto pt-8">
+              <p className="mb-4 max-w-sm text-sm font-semibold text-white/85">Already have a pass? Log in and every lesson unlocks.</p>
+              <Link href="/login" className="btn-sun">Log in <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+          ) : (
+            <>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <PriceTag amount={formatINR(PLANS.monthly.amount)} unit="/ month" />
+                <PriceTag amount={formatINR(PLANS.yearly.amount)} unit="/ year" badge={PLANS.yearly.badge} />
+              </div>
+              <div className="mt-auto pt-8">
+                <Link href="/pricing" className="btn-sun">See pricing <ArrowRight className="h-4 w-4" /></Link>
+              </div>
+            </>
+          )}
         </div>
       </section>
 

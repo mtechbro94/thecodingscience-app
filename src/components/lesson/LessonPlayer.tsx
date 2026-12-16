@@ -17,11 +17,13 @@ type Props = {
   nextHref: string | null;
   courseHref: string;
   canSave: boolean;
+  /** Signed in, but the parent hasn't confirmed consent by email yet. */
+  needsConsent?: boolean;
 };
 
 type Result = { done: boolean; correct: boolean };
 
-export function LessonPlayer({ courseSlug, lessonSlug, steps, nextHref, courseHref, canSave }: Props) {
+export function LessonPlayer({ courseSlug, lessonSlug, steps, nextHref, courseHref, canSave, needsConsent }: Props) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Result[]>(() => steps.map(() => ({ done: false, correct: false })));
@@ -70,7 +72,11 @@ export function LessonPlayer({ courseSlug, lessonSlug, steps, nextHref, courseHr
         )}
         {!canSave && (
           <p className="mx-auto mt-4 max-w-md rounded-xl bg-sun-soft p-3 font-semibold text-ink-900">
-            <Link href="/signup" className="underline">Create a free account</Link> to save progress and earn certificates.
+            {needsConsent ? (
+              <>Progress isn&apos;t saved yet: a parent needs to confirm the email we sent. <Link href="/dashboard" className="underline">Details</Link></>
+            ) : (
+              <><Link href="/signup" className="underline">Create a free account</Link> to save progress and earn certificates.</>
+            )}
           </p>
         )}
         {saveError && <p className="mt-3 font-semibold text-rose-700">{saveError}</p>}

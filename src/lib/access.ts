@@ -19,6 +19,8 @@ export async function hasActivePass(parentId: string | undefined | null): Promis
 export async function fulfilPurchase(purchaseId: string, paymentId: string | null) {
   const purchase = await db.purchase.findUniqueOrThrow({ where: { id: purchaseId } });
   if (purchase.status === "PAID") return purchase;
+  // The account was deleted before payment cleared: nothing to grant access to.
+  if (!purchase.parentId) throw new Error("Purchase has no account");
   const current = await getActivePass(purchase.parentId);
   const start = current?.validUntil && current.validUntil > new Date() ? current.validUntil : new Date();
   const days = PLANS[purchase.plan as PlanId]?.days ?? 30;

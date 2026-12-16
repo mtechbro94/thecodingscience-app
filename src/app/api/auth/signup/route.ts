@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { setSession } from "@/lib/auth";
 import { fail, parseBody } from "@/lib/http";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { purgeUnverifiedAccounts, sendConsentEmail } from "@/lib/consent";
 
 const schema = z.object({
   parentName: z.string().trim().min(2).max(80),
@@ -38,5 +39,12 @@ export async function POST(req: Request) {
   });
 
   await setSession({ parentId: parent.id, learnerId: parent.learners[0].id });
+  try {
+    await sendConsentEmail(parent, body.learnerName);
+  } catch (e) {
+    // The account still works; the dashboard offers "resend".
+    console.error("Consent email failed", e);
+  }
+  await purgeUnverifiedAccounts().catch(() => {});
   return NextResponse.json({ ok: true });
 }

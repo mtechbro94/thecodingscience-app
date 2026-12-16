@@ -305,3 +305,87 @@ export function ClaimCertificateButton({ courseSlug }: { courseSlug: string }) {
     </div>
   );
 }
+
+export function DeleteAccountForm() {
+  const router = useRouter();
+  const { pending, error, run } = useSubmit();
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const d = formData(e);
+        run(async () => {
+          if (!window.confirm("Delete this account and all learner data forever? This cannot be undone.")) return;
+          await postJson("/api/account", d, "DELETE");
+          router.push("/?deleted=1");
+          router.refresh();
+        });
+      }}
+    >
+      <Field label="Your password"><input name="password" type="password" required className="input" autoComplete="current-password" /></Field>
+      <Field label='Type DELETE to confirm'><input name="confirm" required pattern="DELETE" className="input font-mono" autoComplete="off" /></Field>
+      <ErrorText error={error} />
+      <button className="w-full rounded-xl border-2 border-ink-900 bg-rose-600 px-5 py-3 font-black text-white transition hover:bg-rose-700 disabled:opacity-60" disabled={pending}>
+        {pending ? "Deleting…" : "Permanently delete account"}
+      </button>
+    </form>
+  );
+}
+
+export function ConfirmConsentForm({ token }: { token: string }) {
+  const router = useRouter();
+  const { pending, error, run } = useSubmit();
+  const [done, setDone] = useState(false);
+  if (done) {
+    return (
+      <div className="space-y-4 text-center">
+        <p className="text-4xl">✅</p>
+        <p className="font-bold text-ink-900">Thank you. Consent confirmed, and progress will now be saved.</p>
+        <Link href="/dashboard" className="btn-primary">Go to the dashboard</Link>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4">
+      <p className="text-ink-700">
+        I am the parent or legal guardian of the learner on this account. I have read the{" "}
+        <Link href="/privacy" className="font-bold text-brand-700 underline">privacy policy</Link> and agree that The
+        Coding Science may store my child&apos;s first name, grade, lesson progress and certificates to run the course.
+        I can delete the account at any time.
+      </p>
+      <ErrorText error={error} />
+      <button
+        className="btn-primary w-full"
+        disabled={pending}
+        onClick={() =>
+          run(async () => {
+            await postJson("/api/auth/verify-email", { token });
+            setDone(true);
+            router.refresh();
+          })
+        }
+      >
+        {pending ? "Confirming…" : "I confirm"}
+      </button>
+    </div>
+  );
+}
+
+export function ResendConsentButton() {
+  const { pending, error, run } = useSubmit();
+  const [sent, setSent] = useState(false);
+  if (sent) return <span className="font-bold">Sent. Check your inbox (and spam folder).</span>;
+  return (
+    <>
+      <button
+        className="font-bold underline disabled:opacity-60"
+        disabled={pending}
+        onClick={() => run(async () => { await postJson("/api/auth/resend-verification", {}); setSent(true); })}
+      >
+        {pending ? "Sending…" : "Resend the email"}
+      </button>
+      {error && <span className="ml-2 font-semibold text-rose-700">{error}</span>}
+    </>
+  );
+}

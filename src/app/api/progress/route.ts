@@ -16,6 +16,7 @@ const schema = z.object({
 export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user?.learner) return fail(401, "Log in to save progress.");
+  if (!user.parent.emailVerifiedAt) return fail(403, "Please confirm parental consent from the email we sent first.");
   const body = await parseBody(req, schema);
   if (!body) return fail(400, "Bad request.");
 

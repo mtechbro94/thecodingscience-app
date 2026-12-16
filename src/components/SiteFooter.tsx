@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { LogoMark, Squiggle } from "@/components/brand";
+import { isAndroidApp } from "@/lib/platform";
 
 const COLUMNS = [
   {
@@ -18,11 +19,16 @@ const COLUMNS = [
       { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms of use" },
+      { href: "/delete-account", label: "Delete your account" },
     ],
   },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const inApp = await isAndroidApp();
+  const columns = inApp
+    ? COLUMNS.map((c) => ({ ...c, links: c.links.filter((l) => l.href !== "/pricing") }))
+    : COLUMNS;
   return (
     <footer className="mt-20 bg-ink-900 text-ink-100">
       <Squiggle className="h-4 w-full -translate-y-2" color="#ffc83d" />
@@ -42,7 +48,7 @@ export function SiteFooter() {
             Accounts are owned by a parent or guardian. No ads, ever, and we never sell learners&apos; data.
           </p>
         </div>
-        {COLUMNS.map((c) => (
+        {columns.map((c) => (
           <div key={c.title}>
             <p className="eyebrow text-sun-source">{c.title}</p>
             <ul className="mt-4 space-y-2.5 text-sm font-semibold">

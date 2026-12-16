@@ -13,6 +13,7 @@ const schema = z.object({ courseSlug: z.string() });
 export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user?.learner) return fail(401, "Please log in.");
+  if (!user.parent.emailVerifiedAt) return fail(403, "Please confirm parental consent from the email we sent first.");
   const body = await parseBody(req, schema);
   const course = body && getCourse(body.courseSlug);
   if (!course) return fail(404, "Course not found.");

@@ -5,6 +5,7 @@ import { allLessons, getCourse, isAuthored, isFreeModule, lessonCount } from "@/
 import { getBand } from "@/content/bands";
 import { getCurrentUser } from "@/lib/auth";
 import { hasActivePass } from "@/lib/access";
+import { isAndroidApp } from "@/lib/platform";
 import { courseProgress } from "@/lib/progress";
 import { db } from "@/lib/db";
 import { ClaimCertificateButton } from "@/components/forms";
@@ -24,6 +25,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
 
   const band = getBand(course.band);
   const user = await getCurrentUser();
+  const inApp = await isAndroidApp();
   const [progress, pass, cert] = await Promise.all([
     courseProgress(user?.learner?.id, course),
     hasActivePass(user?.parent.id),
@@ -91,7 +93,11 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               )}
               {!pass && (
                 <p className="text-xs text-ink-500">
-                  Module 1 is free. <Link href="/pricing" className="font-bold text-brand-700 underline">Get a pass</Link> to unlock everything.
+                  {inApp ? (
+                    "Module 1 is free. A family pass on your account unlocks everything."
+                  ) : (
+                    <>Module 1 is free. <Link href="/pricing" className="font-bold text-brand-700 underline">Get a pass</Link> to unlock everything.</>
+                  )}
                 </p>
               )}
               {authored < lessons.length && (

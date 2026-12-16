@@ -19,14 +19,30 @@ model Parent {
   name         String
   passwordHash String
   consentAt    DateTime
+  // Set when the parent confirms by email (COPPA "email plus" verifiable consent).
+  emailVerifiedAt DateTime?
   createdAt    DateTime   @default(now())
   learners     Learner[]
   purchases    Purchase[]
   resetTokens  PasswordResetToken[]
+  verifyTokens EmailVerificationToken[]
 }
 
 // One-time password reset links. Only a SHA-256 hash of the token is stored.
 model PasswordResetToken {
+  id        String    @id @default(cuid())
+  parentId  String
+  parent    Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([parentId])
+}
+
+// One-time email confirmation links. Only a SHA-256 hash of the token is stored.
+model EmailVerificationToken {
   id        String    @id @default(cuid())
   parentId  String
   parent    Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
@@ -80,10 +96,12 @@ model Certificate {
 }
 
 // plan: "monthly" | "yearly"   status: "PENDING" | "PAID" | "FAILED"
+// Kept after account deletion (tax law): parentId becomes null, so the record
+// holds no personal data, only plan, amount, date and payment ids.
 model Purchase {
   id                String    @id @default(cuid())
-  parentId          String
-  parent            Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  parentId          String?
+  parent            Parent?   @relation(fields: [parentId], references: [id], onDelete: SetNull)
   plan              String
   amount            Int // in paise
   currency          String    @default("INR")

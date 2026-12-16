@@ -4,12 +4,13 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getActivePass } from "@/lib/access";
 import { db } from "@/lib/db";
+import { isAndroidApp } from "@/lib/platform";
 import { MAX_LEARNERS, PLANS, formatINR, type PlanId } from "@/lib/plans";
 import { progressByCourse, summarise } from "@/lib/progress";
 import { COURSES, coursesForBand, getCourse } from "@/content";
 import { bandForGrade } from "@/content/bands";
 import { CourseCard } from "@/components/CourseCard";
-import { AddLearnerForm, LearnerSwitcher } from "@/components/forms";
+import { AddLearnerForm, LearnerSwitcher, ResendConsentButton } from "@/components/forms";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
@@ -20,6 +21,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   if (!user) redirect("/login?next=/dashboard");
   const { welcome, paid } = await searchParams;
   const { parent, learner } = user;
+  const inApp = await isAndroidApp();
 
   const [pass, purchases, certificates, progress] = await Promise.all([
     getActivePass(parent.id),
@@ -35,6 +37,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       {welcome && <Banner tone="emerald">🎉 Welcome to The Coding Science! Pick a course below to start your first free lesson.</Banner>}
+      {!parent.emailVerifiedAt && (
+        <Banner tone="sun">
+          📧 One more step: we emailed <strong>{parent.email}</strong> a link to confirm you&apos;re the parent or guardian.
+          Lessons work now, but progress and certificates are only saved after you confirm. <ResendConsentButton />
+        </Banner>
+      )}
       {paid && <Banner tone="emerald">✅ Payment successful. Every lesson is now unlocked. Happy learning!</Banner>}
 
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -44,7 +52,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {learner ? <>{learner.avatar} {learner.name}&apos;s learning</> : "Your family dashboard"}
           </h1>
         </div>
-        <PassBadge validUntil={pass?.validUntil ?? null} />
+        <PassBadge validUntil={pass?.validUntil ?? null} inApp={inApp} />
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_300px]">
@@ -130,7 +138,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 activeId={learner?.id ?? null}
               />
             </div>
-            {parent.learners.length < MAX_LEARNERS && <div className="mt-4"><AddLearnerForm /></div>}
+            {parent.emailVerifiedAt && parent.learners.length < MAX_LEARNERS && <div className="mt-4"><AddLearnerForm /></div>}
           </div>
 
           <div className="card p-5">
@@ -150,13 +158,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 ))}
               </ul>
             )}
-            <Link href="/pricing" className="btn-ghost mt-4 w-full !py-2 text-sm">{pass ? "Add more time" : "Upgrade"}</Link>
+            {!inApp && <Link href="/pricing" className="btn-ghost mt-4 w-full !py-2 text-sm">{pass ? "Add more time" : "Upgrade"}</Link>}
           </div>
 
           <div className="card p-5 text-sm text-ink-600">
             <p className="font-black text-ink-900">Account</p>
             <p className="mt-1">{parent.email}</p>
-            <Link href="/forgot-password" className="mt-2 inline-block font-bold text-brand-700 hover:underline">Change password</Link>
+            <Link href="/forgot-password" className="mt-2 block font-bold text-brand-700 hover:underline">Change password</Link>
+            <Link href="/delete-account" className="mt-2 block font-bold text-rose-700 hover:underline">Delete account</Link>
           </div>
         </aside>
       </div>
@@ -164,8 +173,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   );
 }
 
-function PassBadge({ validUntil }: { validUntil: Date | null }) {
+function PassBadge({ validUntil, inApp }: { validUntil: Date | null; inApp: boolean }) {
   if (!validUntil) {
+    if (inApp) {
+      return <span className="rounded-full border border-sun-300 bg-sun-soft px-4 py-2 text-sm font-bold text-ink-900">Free plan</span>;
+    }
     return (
       <Link href="/pricing" className="rounded-full border border-sun-300 bg-sun-soft px-4 py-2 text-sm font-bold text-ink-900 hover:bg-sun-soft">
         Free plan · Unlock all courses →
@@ -179,6 +191,6 @@ function PassBadge({ validUntil }: { validUntil: Date | null }) {
   );
 }
 
-function Banner({ children, tone }: { children: React.ReactNode; tone: "emerald" }) {
-  return <p className={`mb-6 rounded-xl p-4 font-semibold ${tone === "emerald" ? "bg-mint-soft text-mint-700" : ""}`}>{children}</p>;
+function Banner({ children, tone }: { children: React.ReactNode; tone: "emerald" | "sun" }) {
+  return <div className={`mb-6 rounded-xl p-4 font-semibold ${tone === "emerald" ? "bg-mint-soft text-mint-700" : "bg-sun-soft text-ink-900"}`}>{children}</div>;
 }
