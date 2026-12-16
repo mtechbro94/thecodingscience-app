@@ -3,11 +3,20 @@ import { BANDS } from "./bands";
 import { thinkLikeACoder } from "./courses/think-like-a-coder";
 import { pythonQuest } from "./courses/python-quest";
 import { agenticAiLab } from "./courses/agentic-ai-lab";
-import { outlineCourses } from "./courses/outlines";
+import { meetAi } from "./courses/meet-ai";
+import { codeYourFirstGame } from "./courses/code-your-first-game";
+import { problemSolvingPatterns } from "./courses/problem-solving-patterns";
+import { webWizards } from "./courses/web-wizards";
+import { dataDetectives } from "./courses/data-detectives";
+import { mlMadeSimple } from "./courses/ml-made-simple";
+import { algorithmsAndCompetitiveCoding } from "./courses/algorithms-and-competitive-coding";
+import { deepLearningStudio } from "./courses/deep-learning-studio";
+import { generativeAiBuilder } from "./courses/generative-ai-builder";
+import { aiCapstonePortfolio } from "./courses/ai-capstone-portfolio";
 
 const bandOrder = (b: BandId) => BANDS.findIndex((x) => x.id === b);
 
-export const COURSES: Course[] = [thinkLikeACoder, pythonQuest, agenticAiLab, ...outlineCourses].sort(
+export const COURSES: Course[] = [thinkLikeACoder, meetAi, codeYourFirstGame, pythonQuest, agenticAiLab, problemSolvingPatterns, webWizards, dataDetectives, mlMadeSimple, algorithmsAndCompetitiveCoding, deepLearningStudio, generativeAiBuilder, aiCapstonePortfolio].sort(
   (a, b) => bandOrder(a.band) - bandOrder(b.band),
 );
 
