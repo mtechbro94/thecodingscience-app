@@ -1,0 +1,14 @@
+# Never upload local secrets, local databases or tooling state to Vercel.
+.env
+.env.*
+!.env.example
+.neon
+prisma/dev.db
+prisma/dev.db-journal
+.claude
+.mcp.json
+.next
+node_modules
+android
+*.keystore
+*.jks

@@ -18,3 +18,20 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/settings.local.json
+.neon
+.env.neon
+
+.vercel
+.env*
+!.env.example
+
+# Android signing key and build outputs (back the key up somewhere safe!)
+*.keystore
+*.jks
+android/signing-password.txt
+android/app/build/
+android/build/
+android/.gradle/
+android/*.apk
+android/*.aab
+android/*.idsig
